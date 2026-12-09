@@ -27,6 +27,7 @@ export default function Footer() {
           <Link href={paths.voice}>Voice agents</Link>
           <Link href={paths.consulting}>Cleveland</Link>
           <Link href="/writing">Writing</Link>
+          <Link href={paths.apps}>Apps</Link>
           <a href="/llms.txt">llms.txt</a>
         </nav>
         <p className="mono muted" style={{ margin: 0 }}>

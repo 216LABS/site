@@ -36,6 +36,7 @@ export const paths = {
   automation: "/ai-automation",
   consulting: "/ai-consulting-cleveland",
   voice: "/after-hours-voice-agent",
+  apps: "/apps",
 } as const;
 
 export const heroLede =

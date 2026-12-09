@@ -10,6 +10,7 @@ import Book from "@/components/Book";
 import Footer from "@/components/Footer";
 import { homeDescription, site, socialTitle } from "@/content/site";
 import { homeJsonLd, jsonLdString } from "@/lib/schema";
+import { ogImage } from "@/lib/meta";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -19,6 +20,13 @@ export const metadata: Metadata = {
     url: site.url,
     siteName: site.name,
     locale: "en_US",
+    images: [ogImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: socialTitle,
+    description: homeDescription,
+    images: [ogImage],
   },
 };
 
