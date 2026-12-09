@@ -10,6 +10,7 @@ const nav = [
   { href: "/#next", label: "How it works" },
   { href: "/#faq", label: "FAQ" },
   { href: "/writing", label: "Writing" },
+  { href: paths.apps, label: "Apps" },
 ];
 
 export default function Header() {

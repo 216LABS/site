@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: page.priority,
     })),
     { url: `${site.url}/writing`, changeFrequency: "weekly", priority: 0.6 },
+    { url: "https://216labs.dev/apps", changeFrequency: "weekly", priority: 0.6 },
     ...publishedPosts().map((p) => ({
       url: `${site.url}/writing/${p.slug}`,
       lastModified: p.date,

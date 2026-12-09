@@ -172,7 +172,7 @@ a { color: inherit; }
   border: 2px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
 }
 .theme-toggle:hover { background: var(--surface); }
-@media (min-width: 900px) { .nav { display: flex; } }
+@media (min-width: 1000px) { .nav { display: flex; } }
 @media (min-width: 1200px) { .nav { gap: 1.4rem; margin-left: 2rem; } }
 
 /* ---------- noise -> signal ---------- */

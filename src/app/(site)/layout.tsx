@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Atkinson_Hyperlegible_Next, Barlow_Condensed, Martian_Mono } from "next/font/google";
 import { homeDescription, homeTitle, site, socialTitle } from "@/content/site";
-import "./globals.css";
+import "../globals.css";
 
 const display = Barlow_Condensed({
   variable: "--font-display-face",

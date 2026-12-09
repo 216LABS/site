@@ -22,6 +22,7 @@ ${site.bookingUrl ? `- Book a call: ${site.bookingUrl}\n` : ""}- Pricing: not pu
 ## Pages
 
 ${sitePages.map((p) => `- [${p.h1}](${site.url}${p.path}): ${p.summary}`).join("\n")}
+- [Apps from 216LABS](https://216labs.dev/apps): Small fun apps from 216LABS. Cooked, Change Jar, Squarely and BillCheck, all coming soon.
 
 ## Services
 
