@@ -19,14 +19,14 @@ export default function ConsultingPage() {
       lede={
         <>
           <p>
-            216Labs is an AI engineering practice based in Lakewood, Ohio, in the Cleveland area. I help local
+            216LABS is a small software shop in Lakewood, Ohio, in the Cleveland area. Besides our own products, I help local
             businesses put AI into the work they already do: intake, follow-ups, documents, scheduling, and the tools
             on the desk. I write the code myself.
           </p>
           <p>
             If you want a strategy slide deck and a six-month roadmap, I am probably not the right fit. If you have a
-            concrete problem — a step someone redoes every day, missed after-hours calls, the same support questions
-            landing in a helpdesk, or customers asking ChatGPT and never hearing your name — I&apos;ll tell you plainly
+            concrete problem (a step someone redoes every day, missed after-hours calls, the same support questions
+            landing in a helpdesk, or customers asking ChatGPT and never hearing your name), I&apos;ll tell you plainly
             whether AI is the right fix, then build it.
           </p>
         </>
@@ -81,7 +81,7 @@ export default function ConsultingPage() {
         keep the explanations simple. Kevin handles what sits underneath: hosting, databases, access, and security.
       </p>
       <p>
-        216Labs is new and is taking its first client projects. I do not have past client results to put on this page,
+        216LABS makes its own products and is taking its first client projects. I do not have past client results to put on this page,
         and I will not invent them. You can{" "}
         <Link href="/#voice">talk to a sample after-hours agent</Link> on this site right now. It is a demo for a
         fictional painting company, not a client.

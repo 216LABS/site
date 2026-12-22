@@ -31,7 +31,7 @@ const description = homeDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: "%s | 216Labs" },
+  title: { default: title, template: "%s | 216LABS" },
   description,
   applicationName: site.name,
   authors: [{ name: "Sam Filipiak", url: site.linkedin }],

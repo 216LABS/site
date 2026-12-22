@@ -43,19 +43,6 @@ export function BookingLink({ service = "", placement, className = "btn btn-prim
   );
 }
 
-/** Secondary CTA. Jumps to the contact form with this service preselected. */
-export function NoteLink({ service, children }: { service: string; children: React.ReactNode }) {
-  return (
-    <a
-      href="#book"
-      className="link"
-      onClick={() => window.dispatchEvent(new CustomEvent(SERVICE_EVENT, { detail: service }))}
-    >
-      {children}
-    </a>
-  );
-}
-
 export function PhoneLink({ className = "" }: { className?: string }) {
   return (
     <a href={`tel:${site.phoneE164}`} className={className} onClick={() => trackBookingClick("", "phone")}>

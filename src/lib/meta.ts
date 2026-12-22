@@ -5,7 +5,7 @@ export const ogImage = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "216Labs: AI is a lot. I'll make it simple. AI engineering in Lakewood, Ohio.",
+  alt: "216LABS. We build our own products. Lakewood, Ohio.",
 };
 
 type SocialOpts = {

@@ -1,16 +1,15 @@
-import { founders, headings, site } from "@/content/site";
-import SectionHead, { RailLabel } from "./SectionHead";
+import { founders, site } from "@/content/site";
+import SectionHead from "./SectionHead";
 
 export default function Founders() {
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <div className="shell section-grid">
-        <RailLabel label="Who you'll work with" />
+        <SectionHead id="about-title" title="Who runs it." />
         <div>
-          <SectionHead id="about-title" {...headings.about} />
           <div className="people">
             {founders.map((f) => (
-              <article key={f.id} className="person reveal" aria-labelledby={`p-${f.id}`}>
+              <article key={f.id} className="person" aria-labelledby={`p-${f.id}`}>
                 <p className="mono muted" style={{ margin: 0 }}>
                   {f.role}
                 </p>

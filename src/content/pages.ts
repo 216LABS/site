@@ -6,7 +6,7 @@ import { socialMeta } from "@/lib/meta";
 // Body paragraphs live in the page components. Titles, summaries, and FAQs live
 // here so the structured data cannot drift from the visible answers.
 
-export type PageFaq = Pick<Faq, "id" | "q" | "a">;
+export type PageFaq = Faq;
 
 export type ContentPage = {
   path: string;
@@ -19,12 +19,6 @@ export type ContentPage = {
   faqs: PageFaq[];
 };
 
-function sharedFaq(id: string): PageFaq {
-  const found = faqs.find((item) => item.id === id);
-  if (!found) throw new Error(`Unknown faq: ${id}`);
-  return { id: found.id, q: found.q, a: found.a };
-}
-
 const remoteAnswer =
   "No. I am based in Lakewood, in the Cleveland area, and I work remotely with businesses elsewhere in the US.";
 
@@ -33,7 +27,7 @@ const costAnswer =
 
 export const automationPage: ContentPage = {
   path: paths.automation,
-  title: "AI Workflow Automation for Small Businesses | 216Labs, Cleveland",
+  title: "AI Workflow Automation for Small Businesses | 216LABS, Cleveland",
   description:
     "AI workflow automation for small businesses: intake, quoting, follow-ups, scheduling, reporting, and document handling, connected to the tools you already use. Lakewood, Ohio, in the Cleveland area.",
   h1: "AI workflow automation for small businesses",
@@ -82,7 +76,7 @@ export const automationPage: ContentPage = {
 
 export const consultingPage: ContentPage = {
   path: paths.consulting,
-  title: "AI Consulting in Cleveland, Ohio | Workflow Automation for Small Businesses | 216Labs",
+  title: "AI Consulting in Cleveland, Ohio | Workflow Automation for Small Businesses | 216LABS",
   description:
     "AI consulting for Cleveland and Lakewood businesses. I implement AI in the workflows you already run: intake, follow-ups, documents, scheduling, and the tools on your desk. Built in Lakewood. Plain English.",
   h1: "AI consulting and workflow automation for Cleveland and Lakewood businesses",
@@ -90,18 +84,12 @@ export const consultingPage: ContentPage = {
   summary:
     "AI consulting for Cleveland and Lakewood businesses: workflow automation, with phone agents and chatbots as one way in. Built in Lakewood.",
   priority: 0.9,
-  faqs: [
-    sharedFaq("location"),
-    sharedFaq("where"),
-    sharedFaq("app-vs-custom"),
-    sharedFaq("wrong-answer"),
-    sharedFaq("timeline"),
-  ],
+  faqs, // every shared question, now that the homepage has no FAQ
 };
 
 export const voicePage: ContentPage = {
   path: paths.voice,
-  title: "After-Hours AI Answering Service for Contractors | 216Labs, Cleveland",
+  title: "After-Hours AI Answering Service for Contractors | 216LABS, Cleveland",
   description:
     "An after-hours AI phone agent that answers calls, books appointments, and texts a follow-up. Built for contractors, clinics, and small practices. Lakewood, Ohio. Try a live demo.",
   h1: "After-hours AI phone agents for contractors, clinics, and small practices",

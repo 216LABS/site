@@ -115,9 +115,9 @@ export default function AskChat({
   }
 
   return (
-    <div className="console reveal">
+    <div className="console">
       <div className="console-bar mono">
-        <span className="on">Ask 216Labs · live</span>
+        <span className="on">Ask 216LABS · live</span>
         <span>Grounded in this site only</span>
       </div>
 
@@ -170,7 +170,7 @@ export default function AskChat({
         }}
       >
         <label htmlFor="ask-input" className="sr-only">
-          Ask a question about 216Labs
+          Ask a question about 216LABS
         </label>
         <input
           id="ask-input"

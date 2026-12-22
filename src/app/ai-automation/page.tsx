@@ -26,7 +26,7 @@ export default function AutomationPage() {
             a policy, or a fact.
           </p>
           <p>
-            216Labs builds that kind of automation for small businesses. I am based in Lakewood, Ohio, in the Cleveland
+            216LABS builds that kind of automation for small businesses. I am based in Lakewood, Ohio, in the Cleveland
             area. This is custom work, not a self-serve app with a published monthly price.
           </p>
         </>

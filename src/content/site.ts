@@ -2,16 +2,14 @@
 // "Ask this site" chatbot knowledge base are all generated from this file,
 // so a change here updates every surface at once.
 //
-// Voice: short, plain English. Every heading pairs the industry's noise
-// (struck through) with the plain signal.
+// Products live in work.ts. Voice: short, plain English.
 
 export const site = {
-  name: "216Labs",
+  name: "216LABS",
   url: "https://www.216labs.dev",
-  tagline: "AI is a lot. I'll make it simple.",
   description:
-    "216Labs implements AI in small-business workflows: intake, quoting, follow-ups, scheduling, reporting, documents, and the tools you already use. Based in Lakewood, Ohio, in the Cleveland area. Plain English, real engineering.",
-  category: "AI engineering and automation consultancy",
+    "216LABS is a small software shop in Lakewood, Ohio. It builds and runs its own products, and builds AI tools for other businesses.",
+  category: "Software studio",
   phone: "(330) 604-7380",
   phoneE164: "+13306047380",
   email: "sam@216labs.dev",
@@ -38,32 +36,14 @@ export const paths = {
   voice: "/after-hours-voice-agent",
 } as const;
 
-export const heroLede =
-  "I put AI into the work you already do: intake, quotes, follow-ups, documents, and the tools on your desk. Built in Lakewood, Ohio, explained in plain English.";
-
-export const homeTitle = "AI Consulting & Workflow Automation in Cleveland, Ohio | 216Labs";
+export const homeTitle = "216LABS | Software products built in Lakewood, Ohio";
 export const homeDescription =
-  "AI consulting and workflow automation for Cleveland and Lakewood businesses. Intake, follow-ups, documents, scheduling, and the tools you already use. Built in Lakewood, Ohio. Plain English, real engineering.";
-export const socialTitle = "AI is a lot. 216Labs makes it simple.";
+  "216LABS is a small software shop in Lakewood, Ohio. See the products we build and run, and the AI consulting and workflow automation we do for other businesses.";
+export const socialTitle = "216LABS builds its own products.";
 
-// The jargon the hero strikes through before the headline.
-export const heroNoise = [
-  "agentic RAG pipelines",
-  "vector embeddings",
-  "LLM orchestration",
-  "multimodal copilots",
-  "fine-tuned foundation models",
-  "AI transformation",
-];
-
-// Per-section heading pairs: what the industry would say, then what it means.
-export const headings = {
-  services: { noise: "End-to-end AI transformation solutions", signal: "What I build." },
-  process: { noise: "Discovery, ideation and agile delivery framework", signal: "How it works." },
-  about: { noise: "Our team of visionary thought leaders", signal: "Who you'll work with." },
-  faq: { noise: "Comprehensive knowledge resources", signal: "Straight answers." },
-  book: { noise: "Schedule a discovery session with our solutions team", signal: "Let's talk." },
-};
+// What the consulting side does, for JSON-LD, /llms.txt and the chatbot.
+export const consultingSummary =
+  "216LABS also does AI consulting and workflow automation for other businesses: intake, quoting, follow-ups, scheduling, reporting, documents, phone agents and chatbots, connected to the tools they already use.";
 
 export type ServiceId = "voice" | "chatbot" | "visibility" | "mcp" | "custom";
 
@@ -71,7 +51,6 @@ export type Service = {
   id: ServiceId;
   name: string;
   subtitle?: string;
-  jargon: string; // what the industry calls it; shown struck through
   outcome: string; // the one concrete promise
   detail: string;
   forWho?: string;
@@ -83,7 +62,6 @@ export const services: Service[] = [
   {
     id: "voice",
     name: "After-Hours Voice Agent",
-    jargon: "Conversational voice AI with telephony integration and tool calling",
     outcome: "Never miss a call again.",
     detail: "It answers 24/7, books appointments, answers common questions and texts a follow-up.",
     forWho: "Contractors, clinics and small practices.",
@@ -93,7 +71,6 @@ export const services: Service[] = [
   {
     id: "chatbot",
     name: "Support & Knowledge Chatbot",
-    jargon: "Retrieval-augmented generation with vector search and human-in-the-loop escalation",
     outcome: "Answers from your docs. Hands off the rest.",
     detail: "Trained on your docs, site and catalog. Predictable cost, and I run it for you.",
     forWho: "Software companies, manufacturers, distributors and associations.",
@@ -101,7 +78,6 @@ export const services: Service[] = [
   {
     id: "visibility",
     name: "AI Search Visibility",
-    jargon: "Generative engine optimization with schema markup and citation monitoring",
     outcome: "Get recommended when customers ask ChatGPT.",
     detail:
       "Crawler access, structured data, pages shaped like answers, and tracking who gets cited instead of you.",
@@ -111,7 +87,6 @@ export const services: Service[] = [
     id: "mcp",
     name: "MCP Integrations",
     subtitle: "Connect your systems to Claude and ChatGPT.",
-    jargon: "Model Context Protocol servers with OAuth and typed tool schemas",
     outcome: "Ask AI about your business. Get your real numbers.",
     detail: "Your ERP, database or spreadsheets, usable by the AI tools your team already has.",
     forWho: "Distributors, manufacturers and software teams.",
@@ -119,7 +94,6 @@ export const services: Service[] = [
   {
     id: "custom",
     name: "Custom Build",
-    jargon: "Bespoke agentic workflows and LLM orchestration pipelines",
     outcome: "Tell me the problem.",
     detail:
       "Workflow automation for the work you already do: intake, follow-ups, documents, scheduling, and connecting your tools. Document extraction, order intake, and internal search fit here too.",
@@ -167,7 +141,7 @@ export const faqs: Faq[] = [
   {
     id: "location",
     q: "Do you only work with Cleveland businesses?",
-    a: "No. 216Labs is based in Lakewood, Ohio, in the Cleveland area. I meet Cleveland-area clients in person and work remotely with businesses anywhere in the US.",
+    a: "No. 216LABS is based in Lakewood, Ohio, in the Cleveland area. I meet Cleveland-area clients in person and work remotely with businesses anywhere in the US.",
   },
   {
     id: "where",
