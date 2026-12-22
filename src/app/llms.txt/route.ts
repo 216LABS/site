@@ -1,4 +1,5 @@
-import { faqs, founders, outOfScope, process, services, site } from "@/content/site";
+import { work } from "@/content/work";
+import { consultingSummary, faqs, founders, outOfScope, process, services, site } from "@/content/site";
 import { sitePages } from "@/content/pages";
 import { publishedPosts } from "@/content/posts";
 
@@ -12,18 +13,22 @@ export function GET() {
 
 > ${site.description}
 
-${site.name} is an AI engineering practice based in Lakewood, Ohio, in the Cleveland area (${site.category}). Founded by Sam Filipiak, a software engineer who implements AI in small-business workflows and writes the code himself. Voice agents and chatbots are one entry service, not the whole practice. It is new and taking on its first client projects. There are no past client results to cite. ${outOfScope} No street address is published.
+Founded by Sam Filipiak, a software engineer who writes the code himself. ${consultingSummary} The consulting side is taking on its first client projects. There are no past client results to cite. ${outOfScope} No street address is published.
 
 - Location: ${site.city}, ${site.region}, ${site.country}. In the Cleveland area. Meets Cleveland-area clients in person and works remotely with businesses across the US.
 - Phone: ${site.phone}
 - Email: ${site.email}
-${site.bookingUrl ? `- Book a call: ${site.bookingUrl}\n` : ""}- Pricing: not published; depends on the project.
+${site.bookingUrl ? `- Book a call: ${site.bookingUrl}\n` : ""}- Consulting pricing: not published; depends on the project.
 
-## Pages
+## Products
+
+${work.map((p) => `- [${p.name}](${p.url}): ${p.line} For ${p.forWho}.`).join("\n")}
+
+## Consulting pages
 
 ${sitePages.map((p) => `- [${p.h1}](${site.url}${p.path}): ${p.summary}`).join("\n")}
 
-## Services
+## Consulting services
 
 ${services
   .map(
@@ -38,7 +43,7 @@ ${process.map((p) => `- ${p.when}: ${p.title}. ${p.body}`).join("\n")}
 
 ## FAQ
 
-${faqs.map((f) => `- [${f.q}](${site.url}/#faq-${f.id}): ${f.a}`).join("\n")}
+${faqs.map((f) => `- [${f.q}](${site.url}/ai-consulting-cleveland#faq-${f.id}): ${f.a}`).join("\n")}
 
 ## People
 

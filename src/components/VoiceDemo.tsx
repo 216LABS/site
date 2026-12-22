@@ -378,8 +378,8 @@ export default function VoiceDemo() {
       <div className="voice-stage">
         <VoiceScope caller={callerAn} agent={agentAn} live={live} />
         <div className="voice-legend mono">
-          <span className={`voice-key is-caller${live && talking ? " is-on" : ""}`}>You · noise</span>
-          <span className={`voice-key is-agent${speaking ? " is-on" : ""}`}>Jordan · signal</span>
+          <span className={`voice-key is-caller${live && talking ? " is-on" : ""}`}>You</span>
+          <span className={`voice-key is-agent${speaking ? " is-on" : ""}`}>Jordan</span>
         </div>
       </div>
 

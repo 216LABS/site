@@ -8,13 +8,13 @@ import { site } from "@/content/site";
 import { socialMeta } from "@/lib/meta";
 
 const description =
-  "Notes from 216Labs on AI workflow automation for small businesses, and on building AI that doesn't make things up.";
+  "Notes from 216LABS on AI workflow automation for small businesses, and on building AI that doesn't make things up.";
 
 export const metadata: Metadata = {
   title: "Writing",
   description,
   alternates: { canonical: "/writing" },
-  ...socialMeta({ title: "Writing | 216Labs", description, url: `${site.url}/writing` }),
+  ...socialMeta({ title: "Writing | 216LABS", description, url: `${site.url}/writing` }),
 };
 
 export default function WritingIndex() {

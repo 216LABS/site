@@ -3,9 +3,8 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import CaseStudies from "@/components/CaseStudy";
-import Process from "@/components/Process";
+import Work from "@/components/Work";
 import Founders from "@/components/Founders";
-import Faq from "@/components/Faq";
 import Book from "@/components/Book";
 import Footer from "@/components/Footer";
 import { homeDescription, site, socialTitle } from "@/content/site";
@@ -29,11 +28,10 @@ export default function Home() {
       <Header />
       <main id="main">
         <Hero />
+        <Work />
         <Services />
         <CaseStudies />
-        <Process />
         <Founders />
-        <Faq />
         <Book />
       </main>
       <Footer />

@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
   const phone = str(body.phone, 40);
   const message = str(body.message, 4000);
   const serviceId = str(body.service, 20);
-  const service = serviceById(serviceId)?.name ?? "Not sure yet";
+  const service = serviceId === "product" ? "A 216LABS product" : (serviceById(serviceId)?.name ?? "Not sure yet");
 
   if (!name || !message || (!email && !phone)) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
@@ -53,9 +53,9 @@ export async function POST(request: NextRequest) {
   const rows: [string, string][] = [
     ["Service", service],
     ["Name", name],
-    ["Business", business || "—"],
-    ["Email", email || "—"],
-    ["Phone", phone || "—"],
+    ["Business", business || "none"],
+    ["Email", email || "none"],
+    ["Phone", phone || "none"],
     ...attribution.map(([k, v]) => [k, v] as [string, string]),
   ];
 

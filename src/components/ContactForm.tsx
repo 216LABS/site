@@ -85,11 +85,12 @@ export default function ContactForm() {
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate={false} aria-labelledby="form-title">
-      <h3 id="form-title">Or send a note</h3>
+      <h3 id="form-title">Send a note</h3>
       <div className="field">
-        <label htmlFor="cf-service">What are you interested in?</label>
+        <label htmlFor="cf-service">What is this about?</label>
         <select id="cf-service" name="service" value={service} onChange={(e) => setService(e.target.value)}>
           <option value="">Not sure yet</option>
+          <option value="product">One of your products</option>
           {services.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name}
@@ -118,13 +119,12 @@ export default function ContactForm() {
         </div>
       </div>
       <div className="field">
-        <label htmlFor="cf-message">What&apos;s the problem?</label>
+        <label htmlFor="cf-message">Message</label>
         <textarea
           id="cf-message"
           name="message"
           required
           maxLength={4000}
-          placeholder="For example: we miss calls after 5pm, or our team answers the same spec questions all day."
         />
       </div>
       <div className="hp" aria-hidden="true">

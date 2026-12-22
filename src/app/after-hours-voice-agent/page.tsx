@@ -26,7 +26,7 @@ export default function VoiceAgentPage() {
             approved.
           </p>
           <p>
-            216Labs builds that kind of agent for contractors, clinics, and small practices. I am based in Lakewood,
+            216LABS builds that kind of agent for contractors, clinics, and small practices. I am based in Lakewood,
             Ohio, in the Cleveland area. This is custom work, not a self-serve app with a published monthly price.
           </p>
           <p>
@@ -68,7 +68,7 @@ export default function VoiceAgentPage() {
 
       <h2>How this is different</h2>
       <p>
-        There are many products that sell an AI receptionist by the month. Some of them are fine. 216Labs is a custom
+        There are many products that sell an AI receptionist by the month. Some of them are fine. 216LABS is a custom
         build: your hours, your services, your handoff rules, running on your line, with a person (me) responsible for
         what it says. I will tell you if a product is a better fit than a custom agent. Pricing depends on the project,
         so it is not listed here. I can give you a real number after we talk.

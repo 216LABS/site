@@ -76,7 +76,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "I build this kind of automation at 216Labs, from Lakewood, Ohio, in the Cleveland area. An after-hours phone agent is one way in, when the workflow starts with a missed call. It is not the whole practice. There is a live sample on the site, a fictional painting company, not a client, if you want to hear a phone agent before we talk. Pricing depends on the project, so it is not listed here.",
+        text: "I build this kind of automation at 216LABS, from Lakewood, Ohio, in the Cleveland area. An after-hours phone agent is one way in, when the workflow starts with a missed call. It is not the whole practice. There is a live sample on the site, a fictional painting company, not a client, if you want to hear a phone agent before we talk. Pricing depends on the project, so it is not listed here.",
       },
       { type: "link", href: paths.automation, label: "How an automation project works" },
     ],

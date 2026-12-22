@@ -1,9 +1,10 @@
+import SectionHead from "./SectionHead";
 import { caseStudies, serviceById, type CaseStudy as Study } from "@/content/site";
 
 export function CaseStudyCard({ study }: { study: Study }) {
   const svc = serviceById(study.service);
   return (
-    <article className="case reveal" aria-labelledby={`case-${study.service}`}>
+    <article className="case" aria-labelledby={`case-${study.service}`}>
       <header className="case-head">
         <div>
           <p className="mono muted" style={{ margin: 0 }}>
@@ -44,13 +45,8 @@ export default function CaseStudies() {
   return (
     <section id="results" className="section" aria-labelledby="results-title">
       <div className="shell section-grid">
-        <p className="rail-label mono">Results</p>
+        <SectionHead id="results-title" title="Before and after." />
         <div>
-          <div className="section-head reveal">
-            <h2 id="results-title" className="display h2">
-              Before and after.
-            </h2>
-          </div>
           <div style={{ display: "grid", gap: 24 }}>
             {real.map((c) => (
               <CaseStudyCard key={c.title} study={c} />

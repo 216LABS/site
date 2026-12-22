@@ -1,5 +1,6 @@
 import { automationPage } from "@/content/pages";
-import { faqs, founders, paths, services, site, type Service } from "@/content/site";
+import { work } from "@/content/work";
+import { consultingSummary, founders, paths, services, site, type Service } from "@/content/site";
 
 const ORG = `${site.url}/#org`;
 const BUSINESS = `${site.url}/#business`;
@@ -55,7 +56,7 @@ type PageSchema = {
   title: string;
   description: string;
   crumb: string;
-  faqs: { q: string; a: string }[];
+  faqs: { q: string; a: string; detail?: string[] }[];
 };
 
 export function pageGraph(page: PageSchema, service?: { "@id": string }) {
@@ -89,7 +90,7 @@ export function pageGraph(page: PageSchema, service?: { "@id": string }) {
         mainEntity: page.faqs.map((f) => ({
           "@type": "Question",
           name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
+          acceptedAnswer: { "@type": "Answer", text: [f.a, ...(f.detail ?? [])].join(" ") },
         })),
       },
       ...(service ? [service] : []),
@@ -139,7 +140,7 @@ export function homeJsonLd() {
         image: `${site.url}/opengraph-image`,
         telephone: site.phoneE164,
         email: site.email,
-        description: site.description,
+        description: consultingSummary,
         address,
         geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng },
         areaServed: areaServed(),
@@ -165,15 +166,13 @@ export function homeJsonLd() {
         address,
       },
       {
-        "@type": "FAQPage",
-        "@id": `${site.url}/#faq`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: [f.a, ...(f.detail ?? [])].join(" "),
-          },
+        "@type": "ItemList",
+        "@id": `${site.url}/#work`,
+        name: "Products by 216LABS",
+        itemListElement: work.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: { "@type": "WebSite", name: p.name, description: p.line, url: p.url, publisher: { "@id": ORG } },
         })),
       },
     ],

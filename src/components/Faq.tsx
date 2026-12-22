@@ -1,5 +1,4 @@
-import { faqs, headings, type Faq } from "@/content/site";
-import SectionHead, { RailLabel } from "./SectionHead";
+import type { Faq } from "@/content/site";
 
 // Answer-first: each question is an H2 and the direct answer comes first.
 // Mirrors the FAQPage JSON-LD.
@@ -8,7 +7,7 @@ export function FaqList({ items }: { items: Faq[] }) {
   return (
     <div className="faq">
       {items.map((f) => (
-        <div key={f.id} id={`faq-${f.id}`} className="faq-item reveal">
+        <div key={f.id} id={`faq-${f.id}`} className="faq-item">
           <h2 className="faq-q">{f.q}</h2>
           <div className="faq-a">
             <p className="answer">{f.a}</p>
@@ -28,19 +27,5 @@ export function FaqList({ items }: { items: Faq[] }) {
         </div>
       ))}
     </div>
-  );
-}
-
-export default function Faq() {
-  return (
-    <section id="faq" className="section" aria-label="Frequently asked questions">
-      <div className="shell section-grid">
-        <RailLabel label="Questions" />
-        <div>
-          <SectionHead id="faq-title" as="p" {...headings.faq} />
-          <FaqList items={faqs} />
-        </div>
-      </div>
-    </section>
   );
 }

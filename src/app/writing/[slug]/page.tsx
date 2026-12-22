@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = postBySlug((await params).slug);
   if (!post) return {};
   const url = `${site.url}/writing/${post.slug}`;
-  const title = `${post.title} | 216Labs`;
+  const title = `${post.title} | 216LABS`;
   return {
     title: post.title,
     description: post.summary,
