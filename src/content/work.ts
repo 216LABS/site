@@ -20,6 +20,22 @@ const products: Product[] = [
     show: true,
   },
   {
+    id: "knot",
+    name: "Knot",
+    line: "Marina and boatyard operations software: slips, service work orders, winter storage, billing, and QuickBooks sync.",
+    forWho: "marinas and boatyards",
+    url: "https://knot.216labs.dev",
+    show: true,
+  },
+  {
+    id: "campr",
+    name: "Campr",
+    line: "RV park and campground operations software: tape chart, online booking, seasonal residents, meters, camp store, and QuickBooks sync.",
+    forWho: "RV parks and campgrounds",
+    url: "https://campr.216labs.dev",
+    show: true,
+  },
+  {
     id: "flake",
     name: "Flake",
     line: "Software for running a snow plow company: storm alerts, driver check-in, proof of service and billing.",
