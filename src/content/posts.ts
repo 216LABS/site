@@ -89,7 +89,7 @@ export const posts: Post[] = [
     slug: "silent-faults-in-512-bit-risc-v-vector-registers",
     title: "Silent faults in 512-bit RISC-V vector registers",
     summary:
-      "Across 20,467 validated fault injections, corrupted vector registers that changed our test outcome mostly failed silently. Duplicating routines in software cut silent corruption sharply, but it costs 59.41% to 90.21% more user-space instructions and does not stop persistent memory or rounding-mode faults.",
+      "Across 359,467 validated fault injections, most of them on a small onboard neural network, we measured silent corruption on RISC-V. Software duplication cut it sharply but costs 59.41% to 107.11% more instructions, can raise crashes, and misses persistent memory faults.",
     date: "2026-12-28",
     draft: false,
     category: "research",
@@ -104,7 +104,7 @@ export const posts: Post[] = [
       },
       {
         type: "p",
-        text: "This is a status report on work that is still going. So far RadTrace has run 20,467 validated deterministic injections across register, memory, control-flow and control-register fault models, on a synthetic navigation workload, unmodified NASA cFS and F Prime binaries, and upstream RTEMS 6.3.0. The supporting evidence bundle meets 16 of 16 internal checks, and all four test suites pass. Every number below comes from those recorded campaign results.",
+        text: "This is a status report on work that is still going. So far RadTrace has run 359,467 validated deterministic injections across register, memory, control-flow and control-register fault models. Of those, 20,467 ran in full system mode on a synthetic navigation workload, unmodified NASA cFS and F Prime binaries, and upstream RTEMS 6.3.0, and 339,000 ran in user mode on a small neural network for satellite imagery, described under Onboard AI. The supporting evidence bundle meets 17 of 17 internal checks, and all five test suites pass. Every number below comes from those recorded campaign results.",
       },
       { type: "h2", text: "Why vector faults can go quiet" },
       {
@@ -303,6 +303,50 @@ export const posts: Post[] = [
       {
         type: "p",
         text: "So the fair summary is a modest, statistically supported gain against silent corruption for the hand-written hardening, a supported gain for the LLVM pass on the navigation workload under the sampled mix, and roughly twice as many crashes per unit of hardened work. For critical corruptions that escape the monitors, the hand-written result (2.32x, 95% CI 0.95 to 7.38) is inconclusive at 95%.",
+      },
+      { type: "h2", text: "Onboard AI" },
+      {
+        type: "p",
+        text: "Satellites increasingly run neural networks on board. To test that case we trained a small int8 convolutional network (24,234 parameters) to classify Sentinel-2 land cover tiles from the public EuroSAT dataset. It reaches 79.63% accuracy on held-out tiles and runs in a C kernel written with vector instructions. We injected 339,000 faults while it computed, into vector and scalar registers, weight and activation memory, the vstart control register, and control flow. These runs used QEMU user mode, and faults were spread uniformly over the whole inference, including the wrapper code. A critical error is one that silently changes the predicted class.",
+      },
+      {
+        type: "p",
+        text: "Faults in the classifier head were the most dangerous one at a time: skipping a single instruction there changed the class 28.0% of the time. But the head and the final decision step together run only 0.31% of the instructions. After weighting by how much each layer runs, about 97% of the risk sits in the three convolutions, and 52.99% in the last one alone. In memory, 488 bytes of biases, 2.0% of the stored parameters, caused 47 of 109 critical errors from flipped weight or bias bits.",
+      },
+      {
+        type: "p",
+        text: "We compared three software protections on tiles held apart from the ones used to rank layers. The primary test flips one bit anywhere in the combined vector and scalar register file, 20,000 times per build. Reductions and MWTF below account for the extra execution time.",
+      },
+      {
+        type: "ul",
+        items: [
+          "No protection: 94/20,000 critical errors (0.47%, 95% CI 0.38% to 0.57%).",
+          "Full duplication with the LLVM pass: 0/20,000, at +107.11% instructions. MWTF is at least 15.15x. Crashes and other unrecoverable errors per inference roughly double (MWTF 0.47x).",
+          "Duplicating only the three layers with the best benefit per cost: 69/20,000 (0.34%, 95% CI 0.27% to 0.44%), at +19.33% instructions. That is a 12.4% reduction, and an MWTF of 1.14x (95% CI 0.83 to 1.58) is inconclusive.",
+          "Checksum guards that tolerate small numerical errors: 50/20,000 (0.25%, 95% CI 0.19% to 0.33%), at +1.52% instructions or +4.87% vector instructions. That is a 46.0% reduction, MWTF 1.85x (95% CI 1.30 to 2.67), with no measurable rise in unrecoverable errors.",
+        ],
+      },
+      {
+        type: "p",
+        text: "So the hope that protecting a few hot layers would buy most of the benefit cheaply did not hold for this network. The checksum guards give the best value per instruction of the three, though only about half the protection of full duplication against register faults. They were also the only scheme that helped against a corrupted weight or bias: critical errors fell from 109/10,000 to 12/10,000 (an 88.5% reduction after counting the extra checksum storage), by flagging the fault rather than repairing it. They showed no statistically supported reduction in critical errors from vstart faults or from faults in stored activations.",
+      },
+      {
+        type: "p",
+        text: "This is a first result on one very small int8 network, with one fault at a time and 40 evaluation tiles. The duplication was inserted by the compiler and the checksum guards were written by hand. Our baseline kernel spends about three quarters of its instructions on scalar code, which makes the guards look cheaper than they may be on tuned code or real hardware.",
+      },
+      {
+        type: "p",
+        text: "Others are working on this problem from several sides. The space-ml-sim project, Projection Healing from UC Berkeley, and BCH coding of weights by Zhang and colleagues (IEEE Satellite 2025) study or repair corrupted model weights and activations, and ZEDAC (SmallSat 2026) protects stored model data with a companion error-correction module. relSpatz (arXiv 2612.23366) and the HARV-SoC vector unit (VTS 2026) build protection into RISC-V hardware, and the HARV-SoC work includes proton beam data. Abed and colleagues (IOLTS 2026) have already shown software checksum protection for matrix multiplication on a RISC-V vector processor. We are not claiming to be first. Our narrower focus is software-only protection for quantized inference on an unmodified RISC-V vector instruction set, measured with instruction-level faults during computation and in the same tooling we use for flight software.",
+      },
+      {
+        type: "link",
+        href: "https://arxiv.org/abs/2612.23366",
+        label: "relSpatz: fault-tolerant RISC-V vector cluster (arXiv)",
+      },
+      {
+        type: "link",
+        href: "https://bair.berkeley.edu/blog/2026/12/22/hardening-intelligence/",
+        label: "Projection Healing at UC Berkeley",
       },
       { type: "h2", text: "Limitations and next steps" },
       {
