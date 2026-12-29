@@ -156,6 +156,8 @@ a { color: inherit; }
 .theme-toggle { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .theme-toggle:hover { background: var(--surface); }
 
+/* Four nav items no longer fit on one row next to the logo on phones, so the nav drops to its own row. */
+@media (max-width: 520px) { .site-header .shell { flex-wrap: wrap; padding-block: 10px 4px; } .nav { width: 100%; justify-content: space-between; margin-right: 0; } .nav a:first-child { padding-left: 0; } .nav a:last-child { padding-right: 0; } }
 @media (max-width: 360px) { .logo-link svg { width: 92px; } .site-header .shell { gap: 6px; } .nav { gap: 0; } .nav a { font-size: .9rem; padding-inline: 5px; } }
 
 /* ---------- section scaffold: title + content ---------- */

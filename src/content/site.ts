@@ -173,7 +173,7 @@ export const founders = [
     role: "Founder, engineer",
     email: "sam@216labs.dev",
     bio: ["I'm a software engineer. I build AI systems that run in production every day, and I keep the explanations simple."],
-    pull: "I write the code.",
+    pull: "I direct the build.",
   },
   {
     id: "kevin",

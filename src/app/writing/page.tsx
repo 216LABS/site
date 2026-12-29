@@ -3,7 +3,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BookingLink } from "@/components/BookingLink";
-import { publishedPosts } from "@/content/posts";
+import { publishedWriting } from "@/content/posts";
 import { site } from "@/content/site";
 import { socialMeta } from "@/lib/meta";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default function WritingIndex() {
-  const posts = publishedPosts();
+  const posts = publishedWriting();
   return (
     <>
       <Header />

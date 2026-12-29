@@ -4,7 +4,7 @@ import Link from "next/link";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BookingLink } from "@/components/BookingLink";
-import { postBySlug, publishedPosts } from "@/content/posts";
+import { postBySlug, publishedWriting } from "@/content/posts";
 import { site } from "@/content/site";
 import { socialMeta } from "@/lib/meta";
 import { jsonLdString } from "@/lib/schema";
@@ -14,12 +14,13 @@ type Params = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return publishedPosts().map((p) => ({ slug: p.slug }));
+  return publishedWriting().map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const post = postBySlug((await params).slug);
-  if (!post) return {};
+  const found = postBySlug((await params).slug);
+  if (!found || found.category === "research") return {};
+  const post = found;
   const url = `${site.url}/writing/${post.slug}`;
   const title = `${post.title} | 216LABS`;
   return {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function PostPage({ params }: Params) {
   const post = postBySlug((await params).slug);
-  if (!post) notFound();
+  if (!post || post.category === "research") notFound();
 
   const jsonLd = {
     "@context": "https://schema.org",

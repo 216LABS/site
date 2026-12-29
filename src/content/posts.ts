@@ -1,6 +1,9 @@
 // Writing section. Add a post by appending to `posts`. `body` is an array of
 // blocks so posts stay server-rendered with no MDX dependency.
 // Posts with draft: true are excluded from the index, sitemap and llms.txt.
+// Posts with category: "research" are listed on /research and served at
+// /research/<slug> instead of /writing. To add a research piece, append a post
+// here with category: "research".
 
 import { paths } from "@/content/site";
 
@@ -17,6 +20,7 @@ export type Post = {
   summary: string; // answer-first: the post's conclusion in under 50 words
   date: string; // YYYY-MM-DD
   draft?: boolean;
+  category?: "research"; // research pieces live under /research, not /writing
   cta?: { text: string; label: string; service?: string; href?: string; hrefLabel?: string };
   body: PostBlock[];
 };
@@ -88,6 +92,7 @@ export const posts: Post[] = [
       "Most corrupted vector registers that changed our test outcome produced silent data corruption rather than a crash. An LLVM pass that duplicates selected routines reduced silent corruption from 15/500 to 0/500, at the cost of 79.70% more user-space instructions.",
     date: "2026-12-28",
     draft: false,
+    category: "research",
     body: [
       {
         type: "p",
@@ -217,3 +222,10 @@ export const publishedPosts = () =>
   posts.filter((p) => !p.draft).sort((a, b) => b.date.localeCompare(a.date));
 
 export const postBySlug = (slug: string) => publishedPosts().find((p) => p.slug === slug);
+
+export const publishedWriting = () => publishedPosts().filter((p) => p.category !== "research");
+
+export const publishedResearch = () => publishedPosts().filter((p) => p.category === "research");
+
+// Where a post is served: research pieces under /research, everything else under /writing.
+export const postPath = (p: Post) => `/${p.category === "research" ? "research" : "writing"}/${p.slug}`;

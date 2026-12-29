@@ -1,19 +1,20 @@
 import { work } from "@/content/work";
 import { consultingSummary, faqs, founders, outOfScope, process, services, site } from "@/content/site";
 import { sitePages } from "@/content/pages";
-import { publishedPosts } from "@/content/posts";
+import { postPath, publishedResearch, publishedWriting } from "@/content/posts";
 
 export const dynamic = "force-static";
 
 // /llms.txt: a plain-text map of the site for language models, generated from
 // the same content the page renders. Format follows llmstxt.org.
 export function GET() {
-  const posts = publishedPosts();
+  const posts = publishedWriting();
+  const research = publishedResearch();
   const body = `# ${site.name}
 
 > ${site.description}
 
-Founded by Sam Filipiak, a software engineer who writes the code himself. ${consultingSummary} The consulting side is taking on its first client projects. There are no past client results to cite. ${outOfScope} No street address is published.
+Founded by Sam Filipiak, a software engineer. 216LABS designs, builds and ships software with AI-assisted engineering: Sam directs the architecture and product, and AI agents do much of the implementation. ${consultingSummary} The consulting side is taking on its first client projects. There are no past client results to cite. ${outOfScope} No street address is published.
 
 - Location: ${site.city}, ${site.region}, ${site.country}. In the Cleveland area. Meets Cleveland-area clients in person and works remotely with businesses across the US.
 - Phone: ${site.phone}
@@ -51,7 +52,11 @@ ${founders.map((f) => `- ${f.name}, ${f.role} (${f.email}): ${f.bio.join(" ")}`)
 
 ## Writing
 
-${posts.length ? posts.map((p) => `- [${p.title}](${site.url}/writing/${p.slug}): ${p.summary}`).join("\n") : `- [Writing index](${site.url}/writing): technical notes on AI search visibility. No posts published yet.`}
+${posts.length ? posts.map((p) => `- [${p.title}](${site.url}${postPath(p)}): ${p.summary}`).join("\n") : `- [Writing index](${site.url}/writing): technical notes on AI search visibility. No posts published yet.`}
+
+## Research
+
+${research.length ? research.map((p) => `- [${p.title}](${site.url}${postPath(p)}): ${p.summary}`).join("\n") : `- [Research index](${site.url}/research): deep technical work and experiments from 216LABS.`}
 
 ## Optional
 

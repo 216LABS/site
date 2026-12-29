@@ -4,6 +4,7 @@ import Logo from "./Logo";
 const nav = [
   { href: "/#work", label: "Work" },
   { href: "/#consulting", label: "Consulting" },
+  { href: "/research", label: "Research" },
   { href: "/#book", label: "Contact" },
 ];
 

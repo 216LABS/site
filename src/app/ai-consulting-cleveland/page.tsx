@@ -21,7 +21,7 @@ export default function ConsultingPage() {
           <p>
             216LABS is a small software shop in Lakewood, Ohio, in the Cleveland area. Besides our own products, I help local
             businesses put AI into the work they already do: intake, follow-ups, documents, scheduling, and the tools
-            on the desk. I write the code myself.
+            on the desk. I direct the architecture and the product, and AI agents do much of the implementation.
           </p>
           <p>
             If you want a strategy slide deck and a six-month roadmap, I am probably not the right fit. If you have a

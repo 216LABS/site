@@ -17,6 +17,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <Link href="/writing">Writing</Link>
+          <Link href="/research">Research</Link>
           <ThemeToggle />
         </nav>
       </div>

@@ -12,7 +12,7 @@ export function knowledgeBase(): KbSection[] {
     {
       id: "about",
       label: "About 216LABS",
-      text: `${site.description} Founded by Sam Filipiak, a software engineer who writes the code himself. ${consultingSummary} The consulting side is taking on its first client projects; it has no past client results to cite yet. Consulting pricing is not published; it depends on the project. Timelines depend on the project; a plan is agreed before work starts. ${outOfScope} No street address is published.`,
+      text: `${site.description} Founded by Sam Filipiak, a software engineer. 216LABS designs, builds and ships software with AI-assisted engineering: Sam directs the architecture and product, and AI agents do much of the implementation. ${consultingSummary} The consulting side is taking on its first client projects; it has no past client results to cite yet. Consulting pricing is not published; it depends on the project. Timelines depend on the project; a plan is agreed before work starts. ${outOfScope} No street address is published.`,
     },
     {
       id: "products",
