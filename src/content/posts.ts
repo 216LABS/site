@@ -376,6 +376,205 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "detecting-river-shoals-from-vessel-traffic",
+    title: "Can vessel traffic reveal river shoals early?",
+    summary:
+      "Across 1,693 held out measurements on the Lower Mississippi, adding vessel traffic to a model built on river stage, season and past surveys changed its AUC score by +0.003. The signals did not lead barge freight rates either.",
+    date: "2026-12-29",
+    draft: false,
+    category: "research",
+    body: [
+      {
+        type: "p",
+        text: "By Sam Filipiak, 216LABS",
+      },
+      {
+        type: "p",
+        text: "Sand settles in dredged shipping channels, and the usual way to find it is to send out a survey boat. 216LABS built ShoalTrace to test a cheaper idea: that ships and towboats steer around a growing shoal, bunch together or slow down, and that those changes show up in public vessel tracking data before the next survey.",
+      },
+      {
+        type: "p",
+        text: "On the reach we tested, they did not show up in a useful way. Our headline test was fixed before we looked at any results, and it failed. This is a status report on ongoing work, and we are publishing the negative result because the measurement is the useful part.",
+      },
+      { type: "h2", text: "Why try this" },
+      {
+        type: "p",
+        text: "The U.S. Army Corps of Engineers spends more than $1.3 billion a year on dredging. Surveys are snapshots. Automatic Identification System (AIS) positions arrive continuously and the public archive is free, so even a modest early warning signal would be worth having.",
+      },
+      {
+        type: "p",
+        text: "An August 2026 NASA Ames technical memorandum, written with the Corps by David Iverson and Lilly Spirkovska, looked at 2 Mississippi sites and inferred dredging from vessel tracks. In one case traffic appeared to shift about 2.5 months before dredging. The authors called for a historical record of real shoaling events to train and test on. That record is what we set out to build.",
+      },
+      { type: "h2", text: "The study reach" },
+      {
+        type: "p",
+        text: "We studied the 12 deep draft crossings of the Lower Mississippi between Baton Rouge and New Orleans, river miles 111 to 233. A crossing is the shallower stretch where the deep part of the river swings from one bank to the other. Here they are maintained as a fixed channel 500 feet wide.",
+      },
+      {
+        type: "p",
+        text: "We chose this reach for its ground truth. Between 2021 and 2025 the New Orleans district published 12,403 surveys in the Corps eHydro archive. The Memphis district, on the shallower river upstream, published 264. Without frequent surveys there is nothing reliable to score against.",
+      },
+      {
+        type: "ul",
+        items: [
+          "1,238 depth surveys with 1.6 million soundings. A typical crossing had a median gap between surveys of 15 days.",
+          "Every day of AIS from January 2022 through June 2026, 1,640 days in all, with 594.7 million positions in the study area.",
+          "About 1.1 million towboat passages and 107,982 deep draft ship passages through individual crossings, by 8,504 vessels.",
+          "Daily river stage from the USGS gauge at Baton Rouge.",
+        ],
+      },
+      { type: "h2", text: "How we scored it" },
+      {
+        type: "p",
+        text: "We cut the channel into 70 segments of roughly 600 meters and compared surveys about a month apart. A segment counted as shoaling when at least 10% of its area lost 2 feet or more of depth and the bed there ended up shallower than a level 3 feet beneath the maintained depth. Depths for this label are measured from the Corps' low water reference. That gave 4,990 labeled intervals, 1,158 of them shoaling.",
+      },
+      {
+        type: "p",
+        text: "High water moves sand and also changes how vessels behave. Upbound towboats lost 0.9 knots over ground for every 20 feet of rise in stage. So for each location, vessel type and direction, we first removed the expected effect of stage and season. The detector then compared the latest 14 days with the 45 days before them, measuring sideways shift, how tightly paths clustered, speed, traffic counts and patches of river that vessels had started to avoid.",
+      },
+      {
+        type: "p",
+        text: "Models were trained on 2022 through 2024 and tested once on 1,693 intervals from 2025 and 2026, of which 469 (28%) were shoaling. Each prediction could use only traffic, gauge readings and surveys available before that day.",
+      },
+      { type: "h2", text: "What we found" },
+      {
+        type: "p",
+        text: "AUC measures ranking: 0.5 is a coin flip and a perfect model scores 1.0. Alarm thresholds were set on training data. The history model uses the river stage, the season, the latest published survey and how often that segment has shoaled before.",
+      },
+      {
+        type: "code",
+        text: "Model                 AUC     Precision   Recall\nRandom                0.517   0.28        0.22\nSeason only           0.713   0.51        0.32\nStage only            0.792   0.60        0.49\nSimple persistence    0.894   0.77        0.74\nFixed traffic rule    0.590   0.36        0.26\nTraffic model         0.746   0.57        0.45\nHistory, no traffic   0.940   0.88        0.74\nHistory plus traffic  0.942   0.88        0.74",
+      },
+      {
+        type: "p",
+        text: "Adding traffic to the history model moved AUC by +0.003, with a 95% confidence interval of -0.002 to 0.009. Our rule for success required that interval to sit above zero. Predicting 21 days ahead, or at the shorter leads in between, did not pass either. The largest gain at any lead was +0.005.",
+      },
+      {
+        type: "p",
+        text: "On its own the traffic model reached 0.746 (0.70 to 0.77). That beats chance. Stage alone scored 0.792 (0.70 to 0.85) and simply assuming recent shoaling would continue scored 0.894 (0.83 to 0.93).",
+      },
+      { type: "h2", text: "Apparent early warning" },
+      {
+        type: "p",
+        text: "We also ran the detector continuously. The traffic model's first alarm came a median of 25 days before the survey that confirmed shoaling. Read alone, that looks like weeks of warning. But the same model alarmed a median of 22 days early on intervals where nothing happened, and every other model landed in a similar range. The figure mostly reflects how far apart the surveys are, so we do not claim it as lead time.",
+      },
+      {
+        type: "p",
+        text: "In that continuous view, 46% of the traffic model's scorable new alarms were followed by confirmed shoaling (interval 32% to 58%), against 26% for alarms raised at random and 84% for the history model. The traffic model produced 15.2 false alarms per crossing per year (12.1 to 18.5). History alone produced 2.5 (1.4 to 3.9).",
+      },
+      { type: "h2", text: "Checking our own work" },
+      {
+        type: "p",
+        text: "One result looked encouraging at first. Adding traffic to a model that knew only stage and season raised AUC by 0.065 (0.04 to 0.10). After seeing it, we tested whether the timing of the traffic mattered at all.",
+      },
+      {
+        type: "ul",
+        items: [
+          "We shuffled each segment's traffic across dates, which erases timing but keeps the character of the place. The gain was still 0.064.",
+          "Once the baseline was told how often each segment usually shoals, the gain dropped to +0.003 (-0.001 to 0.011).",
+          "Fed traffic from a year away, the traffic model still scored 0.698. Trained on scrambled labels it averaged 0.486.",
+          "Across 28 variations, covering dropped feature groups, removed dredging periods, other definitions of shoaling and other time windows, the gain over the history model stayed between -0.021 and +0.004.",
+        ],
+      },
+      {
+        type: "p",
+        text: "So most of what the traffic model learned was where and in what season shoaling tends to happen. Individual behaviors were weak too. Where one side of the channel filled in faster, ships shifted toward the other side in 50% of shoaling cases (44% to 54%).",
+      },
+      {
+        type: "p",
+        text: "Dredges were easier to see than shoals. A fixed rule that flags shifting, narrowing and slowing traffic went off in 52% of cases with a dredge recently present, and 15% otherwise.",
+      },
+      { type: "h2", text: "Why vessels may ignore these shoals" },
+      {
+        type: "p",
+        text: "Research by The Water Institute of the Gulf describes sand building up in these crossings mainly at high flow, when the extra water above the bed offsets it, and describes a channel that dredging keeps reliably clear. Our data agree. 89% of the test events came when the river was at or above its median stage. Before each shoaling event was confirmed, estimated water over the shallow part of that segment typically ran 66 feet deep. For comparison, the 90th percentile of reported ship draft in the training years was 44 feet, a rough figure given how patchy draft reports are.",
+      },
+      {
+        type: "p",
+        text: "The shoals and the ships were also in different places. 83% of events occurred in the crossings above Smoke Bend, where only 1.3 to 4.1 deep draft ships passed per day. Towboats were plentiful, but with a typical reported draft near 3 meters they have little reason to react to a change far below them.",
+      },
+      { type: "h2", text: "Does any of this lead freight rates?" },
+      {
+        type: "p",
+        text: "We asked whether these measurements would have value as an information feed about grain transport. Using 225 weeks of USDA data, we tested 6 signals against barge freight rates from Cairo-Memphis and St. Louis and against grain inspected for export on the Mississippi River. Each test accounted for river stage, season and the recent path of the target.",
+      },
+      {
+        type: "p",
+        text: "None of the 18 tests held up after correcting for the number of tests run. In rolling forecasts on unseen weeks, every signal built from vessel traffic made barge rate forecasts worse. USDA's closest quoted barge origin is well upstream of this reach, which limits what the check can say.",
+      },
+      { type: "h2", text: "Related work" },
+      {
+        type: "p",
+        text: "Others have combined vessel tracks with depth data or forecast shoaling from physical drivers. Scully and Young measured underkeel clearance in Southwest Pass from AIS and surveys. Sederlin and Flötteröd used ship movements to estimate coastal depths. The Corps' CSAT tool projects shoaling forward from past surveys, and recent work forecasts shoaling at the mouth of the Mississippi with machine learning. BMT offers ADAPT, a commercial system that combines monitoring, vessel traffic and environmental data to forecast sedimentation. We found no public benchmark comparing an AIS detector with simple baselines across many measured events, and that comparison is what this project adds.",
+      },
+      {
+        type: "link",
+        href: "https://ntrs.nasa.gov/citations/20260006244",
+        label: "Iverson and Spirkovska (2026): AIS data for shoaling detection",
+      },
+      {
+        type: "link",
+        href: "https://water-institute.files.svdcdn.com/production/Reports/LMRMP_Synthesis-and-Analysis-of-LMR-Deep-Draft-Navigation-Dredging-Activities.pdf",
+        label: "The Water Institute of the Gulf (2021): Lower Mississippi deep draft dredging",
+      },
+      {
+        type: "link",
+        href: "https://doi.org/10.1061/(ASCE)WW.1943-5460.0000655",
+        label: "Scully and Young (2021): underkeel clearance in Southwest Pass",
+      },
+      {
+        type: "link",
+        href: "https://doi.org/10.1007/s13437-024-00338-5",
+        label: "Sederlin and Flötteröd (2024): bathymetry from AIS ship movements",
+      },
+      {
+        type: "link",
+        href: "https://doi.org/10.21079/11681/49716",
+        label: "Corps Shoaling Analysis Tool user guide (2025)",
+      },
+      {
+        type: "link",
+        href: "https://doi.org/10.9753/icce.v38.management.248",
+        label: "Asborno and colleagues (2025): machine learning shoal forecasts",
+      },
+      {
+        type: "link",
+        href: "https://doi.org/10.1016/j.mlwa.2026.100968",
+        label: "Zeng and colleagues (2026): recursive shoaling forecasts at Southwest Pass",
+      },
+      {
+        type: "link",
+        href: "https://www.bmt.org/innovations/bmt-adapt/",
+        label: "BMT ADAPT",
+      },
+      { type: "h2", text: "Limitations and next steps" },
+      {
+        type: "ul",
+        items: [
+          "One kind of river. This is a deep, heavily managed channel. It says little directly about the shallower barge river upstream, where shoals constrain towboats and public surveys are often sparse. The reach with the best labels may be among the least likely to show a response.",
+          "A short test. The test covers 18 months, and 79% of its events fell in 2025. Neighboring labels overlap in time.",
+          "Frequent surveys favor history. In 70% of test cases a newer survey from inside the interval was already published. In the remaining cases, with only 48 events, traffic added 0.023 (-0.008 to 0.042). We looked at that slice after the fact and treat it only as a question to retest.",
+          "Tracking limits. Public positions on a sample day were typically 70 seconds apart. Drafts are typed in by crews, and reported ship drafts shifted when NOAA changed its processing in 2024. The archive also runs about 90 to 120 days behind.",
+          "Our features and labels are choices. Depths were interpolated between survey lines, dredge activity was mostly identified from AIS, and a differently designed detector could pick up something this one missed.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The next useful experiment is on water where clearance actually runs short, tested against fresh data with the location controls we added here. We also want to try comparing each passage with the surveyed depth directly beneath it. The work is ongoing, and we will update this page if new tests change the picture.",
+      },
+      { type: "h2", text: "Scope of these results" },
+      {
+        type: "p",
+        text: "These results describe one detector on one reach of the Mississippi, using public historical data. They are not navigation guidance and not investment advice. This work is independent and is not affiliated with or endorsed by the Army Corps of Engineers, NASA or NOAA.",
+      },
+      { type: "h2", text: "Compare notes" },
+      {
+        type: "p",
+        text: "If you work on channel surveys, dredging or river navigation and have data from shallower reaches, I'd like to hear from you. Email me at sam@216labs.dev.",
+      },
+    ],
+  },
 ];
 
 export const publishedPosts = () =>
