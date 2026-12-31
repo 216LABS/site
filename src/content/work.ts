@@ -7,10 +7,21 @@ export type Product = {
   line: string;
   forWho: string;
   url: string;
+  /** For something people can't sign up for yet, like "Private beta". */
+  stage?: string;
   show: boolean;
 };
 
 const products: Product[] = [
+  {
+    id: "fammo",
+    name: "Fammo",
+    line: "A monthly magazine about your own family. Every household fills in a quick page, and a real stapled copy shows up in the mail, with games, a crossword and funny superlatives.",
+    forWho: "families spread across a few houses",
+    url: "https://fammo.216labs.dev",
+    stage: "Private beta",
+    show: true,
+  },
   {
     id: "yarn",
     name: "Yarn",
@@ -78,4 +89,6 @@ const products: Product[] = [
 ];
 
 export const work = products.filter((p) => p.show);
+/** One sentence for the text versions of this list. */
+export const stageLine = (p: Product) => (p.stage ? ` ${p.stage}, not open for sign-ups yet.` : "");
 export const displayUrl = (url: string) => url.replace(/^https:\/\/(www\.)?/, "");
