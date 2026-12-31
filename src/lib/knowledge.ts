@@ -1,5 +1,5 @@
 import { sitePages } from "@/content/pages";
-import { work } from "@/content/work";
+import { stageLine, work } from "@/content/work";
 import { consultingSummary, faqs, founders, outOfScope, process, services, site } from "@/content/site";
 
 // Builds the chatbot's knowledge base from the same content the page renders.
@@ -17,7 +17,7 @@ export function knowledgeBase(): KbSection[] {
     {
       id: "products",
       label: "Products",
-      text: work.map((p) => `${p.name} (${p.url}): ${p.line} For ${p.forWho}.`).join("\n"),
+      text: work.map((p) => `${p.name} (${p.url}): ${p.line} For ${p.forWho}.${stageLine(p)}`).join("\n"),
     },
     ...sitePages.map((p) => ({
       id: `page-${p.path.replaceAll("/", "")}`,

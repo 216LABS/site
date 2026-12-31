@@ -13,6 +13,7 @@ export default function Work() {
                 <h2 className="display work-name">{p.name}</h2>
                 <p className="work-line">{p.line}</p>
                 <p className="muted work-for">For {p.forWho}</p>
+                {p.stage && <p className="work-stage">{p.stage}</p>}
                 <p className="work-url">
                   {displayUrl(p.url)}
                   <span className="arrow" aria-hidden="true">

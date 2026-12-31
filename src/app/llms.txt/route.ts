@@ -1,4 +1,4 @@
-import { work } from "@/content/work";
+import { stageLine, work } from "@/content/work";
 import { consultingSummary, faqs, founders, outOfScope, process, services, site } from "@/content/site";
 import { sitePages } from "@/content/pages";
 import { postPath, publishedResearch, publishedWriting } from "@/content/posts";
@@ -23,7 +23,7 @@ ${site.bookingUrl ? `- Book a call: ${site.bookingUrl}\n` : ""}- Consulting pric
 
 ## Products
 
-${work.map((p) => `- [${p.name}](${p.url}): ${p.line} For ${p.forWho}.`).join("\n")}
+${work.map((p) => `- [${p.name}](${p.url}): ${p.line} For ${p.forWho}.${stageLine(p)}`).join("\n")}
 
 ## Consulting pages
 
